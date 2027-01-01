@@ -11,7 +11,7 @@ import {
   Phone,
   Eye,
   EyeOff,
-  Sparkles,
+  Bot,
   ShieldCheck,
   BarChart3,
   GraduationCap,
@@ -42,7 +42,7 @@ const HIGHLIGHTS = [
     desc: 'Real-time attendance, fee collection, and academic insights.',
   },
   {
-    icon: Sparkles,
+    icon: Bot,
     title: 'AI Teacher & Admin Assistant',
     desc: 'Generate question papers, lesson plans, and instant reports.',
   },
@@ -111,11 +111,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-slate-50">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-[#F4FBF9] relative overflow-hidden">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 text-white relative overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-300/10 blur-3xl" />
+      <div className="hidden lg:flex lg:col-span-5 flex-col justify-between p-10 bg-gradient-to-br from-[#0B3B38] via-[#115E59] to-[#2EC4B6] text-white relative overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#4FD1C5]/25 blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-teal-300/15 blur-3xl" />
 
         <div className="relative z-10 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
@@ -123,7 +123,7 @@ export default function LoginPage() {
           </div>
           <div>
             <span className="text-lg font-bold tracking-tight text-white">
-              SchoolERP
+              Edvora
             </span>
             <span className="ml-2 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-emerald-400/20 text-emerald-100 rounded-full border border-emerald-300/30">
               SaaS
@@ -165,7 +165,7 @@ export default function LoginPage() {
             </div>
 
             <div className="flex items-center gap-2.5 pt-1 text-xs text-teal-100/90">
-              <Sparkles className="w-4 h-4 text-emerald-300 shrink-0" />
+              <Bot className="w-4 h-4 text-emerald-300 shrink-0" />
               <span>AI Assistant ready for question papers &amp; reports</span>
             </div>
           </div>
@@ -181,14 +181,15 @@ export default function LoginPage() {
       </div>
 
       {/* Right Auth Form Panel */}
-      <div className="flex items-center justify-center p-6 sm:p-10">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200/90 p-7 sm:p-8">
-          <div className="mb-6">
+      <div className="lg:col-span-7 flex items-center justify-center p-4 sm:p-6 relative">
+        <div className="absolute top-10 right-10 w-72 h-72 rounded-full bg-[#2EC4B6]/10 blur-3xl pointer-events-none" />
+        <div className="w-full max-w-lg bg-white/95 backdrop-blur-sm rounded-3xl shadow-xl shadow-teal-900/5 border border-teal-100 p-5 sm:p-7 relative z-10">
+          <div className="mb-4">
             <div className="lg:hidden inline-flex items-center gap-2 mb-3">
               <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
                 <GraduationCap className="w-4 h-4" />
               </div>
-              <span className="font-bold text-slate-900">SchoolERP</span>
+              <span className="font-bold text-slate-900">Edvora</span>
             </div>
             <h1 className="text-2xl font-bold text-slate-900">
               {mode === 'login' ? 'Welcome back' : 'Register your school'}
@@ -201,7 +202,7 @@ export default function LoginPage() {
           </div>
 
           {/* Mode Switcher */}
-          <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 mb-6">
+          <div className="grid grid-cols-2 rounded-xl bg-slate-100 p-1 mb-4">
             <button
               type="button"
               onClick={() => {
@@ -238,30 +239,29 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3">
             {mode === 'register' && (
-              <>
-                <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                    School Name
-                  </label>
-                  <div className="relative">
-                    <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      required
-                      value={schoolName}
-                      onChange={(e) => setSchoolName(e.target.value)}
-                      placeholder="Delhi Public School"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                    />
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-12 gap-2.5">
+                  <div className="col-span-12 sm:col-span-6">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                      School Name
+                    </label>
+                    <div className="relative">
+                      <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        required
+                        value={schoolName}
+                        onChange={(e) => setSchoolName(e.target.value)}
+                        placeholder="Delhi Public School"
+                        className="w-full pl-8 pr-2.5 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                      />
+                    </div>
                   </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                      School Code
+                  <div className="col-span-6 sm:col-span-3">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                      Code
                     </label>
                     <input
                       type="text"
@@ -269,43 +269,43 @@ export default function LoginPage() {
                       value={schoolCode}
                       onChange={(e) => setSchoolCode(e.target.value.toUpperCase())}
                       placeholder="DPS01"
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 uppercase placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-sm font-mono font-semibold text-slate-900 uppercase placeholder:text-slate-400 placeholder:font-sans placeholder:font-normal focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
                     />
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  <div className="col-span-6 sm:col-span-3">
+                    <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
                       Board
                     </label>
                     <select
                       value={board}
                       onChange={(e) => setBoard(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-2 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
                     >
                       <option value="CBSE">CBSE</option>
                       <option value="ICSE">ICSE</option>
-                      <option value="STATE">State Board</option>
+                      <option value="STATE">State</option>
                       <option value="OTHER">Other</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
                     Principal / Admin Name
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
                       value={adminName}
                       onChange={(e) => setAdminName(e.target.value)}
                       placeholder="Dr. Rajesh Sharma"
-                      className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full pl-8 pr-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
                     />
                   </div>
                 </div>
-              </>
+              </div>
             )}
 
             {mode === 'login' && (
@@ -326,40 +326,42 @@ export default function LoginPage() {
               </div>
             )}
 
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="principal@school.edu.in"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-            </div>
-
-            {mode === 'register' && (
+            <div className={mode === 'register' ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : ''}>
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                  Phone Number
+                  Email Address
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98765 43210"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="principal@school.edu.in"
+                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
-            )}
+
+              {mode === 'register' && (
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Phone Number
+                  </label>
+                  <div className="relative">
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98765 43210"
+                      className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
 
             <div>
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
@@ -393,7 +395,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-xs disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#2EC4B6] to-[#1D9A8E] hover:from-[#26B0A3] hover:to-[#178277] text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-md shadow-teal-500/20 disabled:opacity-50"
             >
               {loading
                 ? 'Please wait...'

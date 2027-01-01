@@ -10,7 +10,7 @@ interface ClassSection {
   section: string;
 }
 
-type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LATE' | 'LEAVE';
+type AttendanceStatus = 'PRESENT' | 'ABSENT' | 'LEAVE' | 'HOLIDAY';
 
 interface AttendanceRecord {
   studentId: string;
@@ -111,6 +111,24 @@ export default function AttendancePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <select
+            defaultValue=""
+            disabled={records.length === 0}
+            onChange={(e) => {
+              if (!e.target.value) return;
+              const holidayType = e.target.value;
+              setRecords((prev) => prev.map((r) => ({ ...r, status: 'HOLIDAY' as AttendanceStatus })));
+              setMessage(`Marked all as ${holidayType}. Click Save Attendance to confirm.`);
+              e.target.value = '';
+            }}
+            className="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-sm font-medium text-amber-800 disabled:opacity-50"
+          >
+            <option value="">Mark Holiday...</option>
+            <option value="National Holiday">National Holiday</option>
+            <option value="State Level Holiday">State Level Holiday</option>
+            <option value="School Holiday">School Holiday</option>
+            <option value="Other Holiday">Other Holiday</option>
+          </select>
           <button
             type="button"
             onClick={markAllPresent}
@@ -198,7 +216,7 @@ export default function AttendancePage() {
                   <td className="px-4 py-3">{r.name}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1.5">
-                      {(['PRESENT', 'ABSENT', 'LATE', 'LEAVE'] as AttendanceStatus[]).map(
+                      {(['PRESENT', 'ABSENT', 'LEAVE', 'HOLIDAY'] as AttendanceStatus[]).map(
                         (st) => {
                           const active = r.status === st;
                           const colors: Record<AttendanceStatus, string> = {

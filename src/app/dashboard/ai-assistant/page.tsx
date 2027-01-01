@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { apiFetch } from '@/lib/api';
-import { Send, Sparkles } from 'lucide-react';
+import { Bot, Send } from 'lucide-react';
 
 interface Paper {
   header: string;
@@ -65,7 +65,7 @@ export default function AiAssistantPage() {
     <div className="space-y-6 max-w-5xl mx-auto">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-          <Sparkles className="w-6 h-6 text-indigo-600" />
+          <Bot className="w-6 h-6 text-indigo-600" />
           AI School Assistant
         </h1>
         <p className="text-sm text-slate-500">

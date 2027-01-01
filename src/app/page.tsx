@@ -17,7 +17,7 @@ export default function HomePage() {
         <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg animate-pulse">
           S
         </div>
-        <p className="text-sm text-slate-500">Loading School ERP...</p>
+        <p className="text-sm text-slate-500">Loading Edvora...</p>
       </div>
     </div>
   );

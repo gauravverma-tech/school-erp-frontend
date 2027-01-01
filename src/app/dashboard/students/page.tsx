@@ -78,6 +78,18 @@ export default function StudentsPage() {
       .catch(() => {});
   }, []);
 
+  const handleStatusChange = async (id: string, status: string) => {
+    try {
+      await apiFetch(`/students/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ status }),
+      });
+      setStudents((prev) => prev.map((s) => (s._id === id ? { ...s, status } : s)));
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to update status');
+    }
+  };
+
   const handleApproval = async (id: string, status: 'APPROVED' | 'REJECTED') => {
     try {
       await apiFetch(`/auth/approve-student/${id}`, {
@@ -262,9 +274,18 @@ export default function StudentsPage() {
                   <td className="px-4 py-3">{s.parentName}</td>
                   <td className="px-4 py-3">{s.parentPhone}</td>
                   <td className="px-4 py-3">
-                    <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">
-                      {s.status}
-                    </span>
+                    <select
+                      value={s.status === 'ACTIVE' ? 'ENROLLED' : s.status}
+                      onChange={(e) => handleStatusChange(s._id, e.target.value)}
+                      className={`px-2 py-0.5 rounded-full text-xs font-medium border focus:outline-none ${
+                        s.status === 'DE_ROLLED'
+                          ? 'bg-rose-50 text-rose-700 border-rose-200'
+                          : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      }`}
+                    >
+                      <option value="ENROLLED">ENROLLED</option>
+                      <option value="DE_ROLLED">DE_ROLLED</option>
+                    </select>
                   </td>
                   <td className="px-4 py-3 text-right">
                     <button

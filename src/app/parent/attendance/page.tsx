@@ -38,7 +38,7 @@ export default function ParentAttendancePage() {
     selectedMonth ? r.date.startsWith(selectedMonth) : true
   );
   const monthPresent = monthRecords.filter(
-    (r) => r.status === 'PRESENT' || r.status === 'LATE'
+    (r) => r.status === 'PRESENT'
   ).length;
   const monthPct =
     monthRecords.length > 0 ? Math.round((monthPresent / monthRecords.length) * 100) : 100;
